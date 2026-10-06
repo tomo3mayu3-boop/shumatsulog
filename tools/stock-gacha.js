@@ -1069,7 +1069,8 @@ var GachaUI = (function () {
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   /* 外部リンク一式のHTMLを銘柄コードから生成（結果カード・今日の1社で共用） */

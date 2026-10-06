@@ -1,3 +1,14 @@
+// data-* 属性（自サイトの静的HTML由来）を innerHTML に差し込む際の多重防御用。
+// 現状は著者が書いた値のみだが、将来の取り回しミスに備えて必ずエスケープする。
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const mainImage = document.getElementById("mainImage");
   const info = document.getElementById("info");
@@ -31,15 +42,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // カウンター表示「5 / 11」
       info.innerHTML = `
-        <span class="photo-label">${thumb.dataset.label || ""}</span>
+        <span class="photo-label">${escapeHtml(thumb.dataset.label || "")}</span>
         <span class="photo-counter">${index + 1} / ${thumbs.length}</span>
       `;
 
       detail.innerHTML = `
   <div class="detail-box">
-    <strong>時間🕒</strong><span>${thumb.dataset.time || ""}</span>
-    <strong>内容📌</strong><span>${thumb.dataset.item || ""}</span>
-    <strong>効果✨</strong><span>${thumb.dataset.effect || ""}</span>
+    <strong>時間🕒</strong><span>${escapeHtml(thumb.dataset.time || "")}</span>
+    <strong>内容📌</strong><span>${escapeHtml(thumb.dataset.item || "")}</span>
+    <strong>効果✨</strong><span>${escapeHtml(thumb.dataset.effect || "")}</span>
   </div>
 `;
 
