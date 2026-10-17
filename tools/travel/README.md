@@ -33,10 +33,13 @@ node tools/travel/build-images.js --src drafts/incoming/travel-17 --folder sui -
 | `--variants a,b` | `400,800` | 縮小幅（フル幅未満のみ採用）。フル幅は常に付与 |
 | `--og-index N` | `1` | OGに使う写真番号（横写真を選ぶ用） |
 | `--max-full N` | `1600` | フル幅の上限（超える原本は縮小） |
+| `--enhance natural\|sns` | off | 自然な自動補正を有効化（**既定OFF＝無指定なら無補正でバイト完全一致**） |
+| `--wb-clamp 0..0.5` | `0.04` | `--enhance` 時のWBクランプ幅（料理±4% / 風景は0.08など） |
 | `--dry-run` / `--force` | off | 書かずに計画表示 / 既存上書き |
 
 - **画像原本 `drafts/incoming/` は `.gitignore` 済み**（GPS付き原本を公開しないため）。コミットしない。
 - OGは JPG のみ（WebPのOGはXで表示されないため）。
+- **自然補正（`--enhance`）の方針**：ツール既定はOFF。**新規記事では travel-article スキルが既定で `--enhance natural`（WB±4%）を付与**し、メモに「無補正」指定がある時だけ外す。`--enhance` を付けると全バリアント＋OGに、実物の印象を変えない範囲の軽い補正（自動WB＋暗部持ち上げ＋自動明るさ＋彩度微調整＋軽いノイズ除去＋縮小後シャープ）が一律適用される（EXIF向き補正は常時）。生成・追加・消去は行わない。既存の公開済み画像は焼き直さない。
 
 ---
 

@@ -78,11 +78,15 @@ description: iPhoneから複数の写真＋一言メモだけで週末ログの�
 
 ### Step 2 — 画像ビルド（唯一のスクリプト）
 ```bash
-node tools/travel/build-images.js --base {base} --src drafts/incoming/{category}-{id} --folder {folder} --out-json drafts/{category}-{id}.build.json
+node tools/travel/build-images.js --base {base} --src drafts/incoming/{category}-{id} --folder {folder} --enhance natural --out-json drafts/{category}-{id}.build.json
 ```
 - **travel は `--base` 省略可**（既定 travel）。他カテゴリは `--base cooking|carwash|yurulog` を必ず付ける。`--base` は4カテゴリのみ許可（不正値はエラー）。
 - `{folder}` は内容が分かる短い英小文字（travel=場所, cooking=料理名, carwash=年月, yurulog=題材 等）。`--prefix` 省略で `{folder}-`。
 - OGに使う横写真が1枚目でなければ `--og-index N`。
+- **自然補正は原則ON（新規記事の既定）**：上のコマンドのとおり `--enhance natural` を**必ず付ける**（WBクランプは既定 ±4%＝料理の暖色を守る安全側）。実物の印象を変えない範囲で、全バリアント＋OGに一律適用される（EXIF向き補正・自動WB・暗部の軽い持ち上げ・自動明るさ・彩度微調整・軽いノイズ除去・縮小後シャープ）。被写体/料理/湯気/空の生成・追加・消去はしない。
+  - **逃げ道（個別記事で無補正）**：メモに「無補正／原画像のまま／補正なし」等の指定がある時だけ **`--enhance natural` を外して**ビルドする（＝従来どおりの無補正）。風景などでWBをもう少し効かせたい指定があれば `--enhance natural --wb-clamp 0.08`。X向けに少し鮮やかにの指定なら `--enhance sns`。
+  - **build-images.js 自体の既定は OFF のまま**（ツールの無指定時は無補正）。補正は常に**このスキル側がオプションで付ける**。判断に迷う通常の新規記事は `--enhance natural`。
+  - **既存の公開済み画像は再生成しない**（このStepは新規記事の初回ビルドのみ。過去記事の画像を `--enhance` で焼き直さない）。
 - 出力: `images/{base}/{folder}/` に AVIF/WebP 多サイズ＋`{prefix}og.jpg`、及び断片JSON（`imageFolder`/`imagePrefix`/`orientation`/`photos[]`(index,width,height,variants)/`ogImage`）。
 - **この断片が画像の真実**。`srcset`/`width`/`height`/preload/og:image は必ずこの値を使い、URLベースは `images/{base}/{folder}/`。
 - sharp既定でEXIF全除去 → GPS・撮影日時・機種名は残らない。HEICが弾かれたら「JPEG/PNGで再共有」を促す。
